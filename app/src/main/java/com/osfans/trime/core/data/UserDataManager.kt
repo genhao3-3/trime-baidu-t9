@@ -42,6 +42,7 @@ object UserDataManager {
     private const val SCHEMA_LIST_CUSTOM_PATCH = """
       patch:
         schema_list:
+          - schema: t9_pinyin
           - schema: pinyin_simp
     """
 
@@ -134,6 +135,31 @@ object UserDataManager {
         val custom = File(userDataDir, DEFAULT_CUSTOM_FILE_NAME)
         if (!custom.exists() && custom.createNewFile()) {
             custom.writeText(SCHEMA_LIST_CUSTOM_PATCH.trimIndent())
+            return
+        }
+        // Baidu-t9 fork migration: earlier builds bootstrapped a schema list
+        // with only pinyin_simp, which overrides default.yaml and leaves the
+        // nine-key keyboard feeding digits to a letter-alphabet schema.
+        // Rewrite only that exact generated file; user edits are untouched.
+        // Same migration for the schema librime restored from user.yaml:
+        // a previously selected pinyin_simp would keep the nine-key
+        // keyboard mismatched even after the schema list is fixed.
+        runCatching {
+            val userYaml = File(userDataDir, "user.yaml")
+            if (userYaml.exists()) {
+                val text = userYaml.readText()
+                val fixed = text.replace(
+                    "previously_selected_schema: pinyin_simp",
+                    "previously_selected_schema: t9_pinyin",
+                )
+                if (fixed != text) userYaml.writeText(fixed)
+            }
+        }
+        runCatching {
+            val normalized = custom.readText().lines().map { it.trim() }.filter { it.isNotEmpty() }
+            if (normalized == listOf("patch:", "schema_list:", "- schema: pinyin_simp")) {
+                custom.writeText(SCHEMA_LIST_CUSTOM_PATCH.trimIndent())
+            }
         }
     }
 

@@ -19,9 +19,19 @@ class ThemePrefs(
         string(
             R.string.selected_theme,
             SELECTED_THEME,
-            "trime",
+            "tongwenfeng",
             R.string.selected_theme_summary,
         )
+
+    init {
+        // Baidu-t9 fork: the nine-key layout lives in the tongwenfeng theme.
+        // Migrate installs that still carry the upstream default theme,
+        // otherwise the qwerty keyboard cannot feed the digit-alphabet
+        // t9_pinyin schema and no Chinese candidates appear.
+        if (sharedPreferences.getString(SELECTED_THEME, null) == "trime") {
+            sharedPreferences.edit { putString(SELECTED_THEME, "tongwenfeng") }
+        }
+    }
 
     val normalModeColor =
         string(
