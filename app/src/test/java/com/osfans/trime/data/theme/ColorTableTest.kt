@@ -180,7 +180,7 @@ class ColorTableTest :
 
         Given("the standard theme and all its shipped palettes") {
             val theme = ThemeTestSupport.decodeBuiltinTheme("tongwenfeng.trime.yaml")
-            val firstKey = theme.presetKeyboards.getValue("default").keys.first()
+            val firstKey = theme.presetKeyboards.getValue("qwerty26").keys.first()
 
             Then("Google+ and tantsing leave missing aliases unresolved and expose usable generic colors") {
                 firstKey.keyBackColor shouldBe "bh1"

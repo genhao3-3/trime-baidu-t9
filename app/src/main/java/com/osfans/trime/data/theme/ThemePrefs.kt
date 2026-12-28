@@ -19,7 +19,7 @@ class ThemePrefs(
         string(
             R.string.selected_theme,
             SELECTED_THEME,
-            "tongwenfeng",
+            "tongwenfeng.trime",
             R.string.selected_theme_summary,
         )
 
@@ -28,8 +28,11 @@ class ThemePrefs(
         // Migrate installs that still carry the upstream default theme,
         // otherwise the qwerty keyboard cannot feed the digit-alphabet
         // t9_pinyin schema and no Chinese candidates appear.
-        if (sharedPreferences.getString(SELECTED_THEME, null) == "trime") {
-            sharedPreferences.edit { putString(SELECTED_THEME, "tongwenfeng") }
+        // Theme config ids keep the ".trime" suffix (tongwenfeng.trime.yaml
+        // -> "tongwenfeng.trime"); the fix1 value "tongwenfeng" never
+        // resolved and ThemeManager fell back to the upstream "trime" theme.
+        if (sharedPreferences.getString(SELECTED_THEME, null) in setOf("trime", "tongwenfeng")) {
+            sharedPreferences.edit { putString(SELECTED_THEME, "tongwenfeng.trime") }
         }
     }
 

@@ -211,7 +211,7 @@
         },
         "latin_font": {
           "type": "string",
-          "description": "西文字型"
+          "description": "英文字型"
         },
         "keyboard_height": {
           "type": "integer",

@@ -54,30 +54,35 @@ class ThemeGoldenTest :
                     enterLabel.default shouldBe "Enter"
                 }
 
-                Then("all 50 preset keyboards are decoded") {
-                    theme.presetKeyboards.size shouldBe 50
+                Then("all 53 preset keyboards are decoded") {
+                    theme.presetKeyboards.size shouldBe 53
                     theme.presetKeyboards shouldContainKey "default"
                     theme.presetKeyboards shouldContainKey "letter"
                     theme.presetKeyboards shouldContainKey "number"
                     theme.presetKeyboards shouldContainKey "bqrw1"
+                    theme.presetKeyboards shouldContainKey "t9_pinyin"
+                    theme.presetKeyboards shouldContainKey "pinyin_simp"
                 }
 
                 Then("every preset keyboard decodes at least one key") {
                     theme.presetKeyboards.filterValues { it.keys.isEmpty() }.keys shouldBe emptySet()
                 }
 
-                Then("the default keyboard decodes keys incl. inline flow mappings and per-key colors") {
-                    val keyboard = theme.presetKeyboards.getValue("default")
-                    keyboard.name shouldBe "26键默认布局"
-                    keyboard.author shouldBe "暖暖"
-                    keyboard.width shouldBe 10f
-                    keyboard.asciiMode shouldBe 0
-                    keyboard.keys.size shouldBe 37
-                    val firstKey = keyboard.keys.first()
-                    firstKey.click shouldBe KeyActionToken.Plain("q")
-                    firstKey.longClick shouldBe KeyActionToken.Plain("1")
-                    firstKey.keyBackColor shouldBe "bh1"
-                    firstKey.keyTextColor shouldBe "th1"
+                Then("the default and t9_pinyin keyboards decode the Baidu nine-key layout") {
+                    for (id in listOf("default", "t9_pinyin")) {
+                        val keyboard = theme.presetKeyboards.getValue(id)
+                        keyboard.name shouldBe "百度九键布局"
+                        keyboard.width shouldBe 24.67f
+                        keyboard.asciiMode shouldBe 0
+                        keyboard.resetAsciiMode shouldBe true
+                        keyboard.keys.size shouldBe 20
+                    }
+                    val qwerty = theme.presetKeyboards.getValue("pinyin_simp")
+                    qwerty.name shouldBe "26键默认布局"
+                    qwerty.asciiMode shouldBe 0
+                    qwerty.keys.size shouldBe 37
+                    qwerty.keys.first().click shouldBe KeyActionToken.Plain("q")
+                    qwerty.keys.first().keyBackColor shouldBe "bh1"
                 }
 
                 Then("all 46 color schemes are decoded, with the default scheme intact") {

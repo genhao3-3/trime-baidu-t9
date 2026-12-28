@@ -148,10 +148,15 @@ object UserDataManager {
             val userYaml = File(userDataDir, "user.yaml")
             if (userYaml.exists()) {
                 val text = userYaml.readText()
-                val fixed = text.replace(
-                    "previously_selected_schema: pinyin_simp",
-                    "previously_selected_schema: t9_pinyin",
-                )
+                val fixed = text
+                    .replace(
+                        "previously_selected_schema: pinyin_simp",
+                        "previously_selected_schema: t9_pinyin",
+                    )
+                    // A persisted ascii_mode=true (var/option) is restored
+                    // into every new session and would keep the nine-key
+                    // keyboard in Western mode; Chinese is the default.
+                    .replace(Regex("""(?m)^(\s*ascii_mode:\s*)true\s*$"""), "$1false")
                 if (fixed != text) userYaml.writeText(fixed)
             }
         }
