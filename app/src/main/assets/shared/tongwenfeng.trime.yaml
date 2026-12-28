@@ -1075,6 +1075,36 @@ tool_bar:
 #键盘布局
 preset_keyboards:
   default:
+    author: "daialing"
+    name: 百度九键布局
+    width: 24.67
+    ascii_mode: 0
+    keys:
+      - {click: ',', label: '，', width: 13, key_text_size: "26"}
+      - {click: delimiter, label: 分词, label_symbol: "1", width: 24.67, key_text_size: "24"}
+      - {click: '2', label: ABC, label_symbol: "2", width: 24.67, key_text_size: "24"}
+      - {click: '3', label: DEF, label_symbol: "3", width: 24.67, key_text_size: "24"}
+      - {click: BackSpace, width: 13}
+
+      - {click: '.', label: '。', width: 13, key_text_size: "26"}
+      - {click: '4', label: GHI, label_symbol: "4", width: 24.67, key_text_size: "24"}
+      - {click: '5', label: JKL, label_symbol: "5", width: 24.67, key_text_size: "24"}
+      - {click: '6', label: MNO, label_symbol: "6", width: 24.67, key_text_size: "24"}
+      - {click: Return, width: 13}
+
+      - {click: '!', label: '！', width: 13, key_text_size: "26"}
+      - {click: '7', label: PQRS, label_symbol: "7", width: 24.67, key_text_size: "24"}
+      - {click: '8', label: TUV, label_symbol: "8", width: 24.67, key_text_size: "24"}
+      - {click: '9', label: WXYZ, label_symbol: "9", width: 24.67, key_text_size: "24"}
+      - {click: liquid_keyboard_switch, label: '☺', width: 13, key_text_size: "24"}
+
+      - {click: '?', label: '？', width: 13, key_text_size: "26"}
+      - {click: Mode_switch, label: '中/En', width: 18.5, key_text_size: "18"}
+      - {click: space, label_symbol: "0", width: 37}
+      - {click: Keyboard_symbols, label: 符号, width: 18.5, key_text_size: "18"}
+      - {click: Keyboard_number, label: '123', width: 13, key_text_size: "18"}
+
+  qwerty26:
     author: "暖暖"
     name: 26键默认布局
     width: 10

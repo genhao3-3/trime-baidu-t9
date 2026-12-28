@@ -1,0 +1,54 @@
+# Rime schema - T9 nine-key pinyin (Baidu-style layout companion)
+# encoding: utf-8
+schema:
+  schema_id: t9_pinyin
+  name: 九键拼音
+  version: '0.1'
+  author: [ daialing ]
+  description: |
+    九键数字编码拼音，词典复用 pinyin_simp
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ 中文, 西文 ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: ascii_punct
+    states: [ 。，, ．， ]
+engine:
+  processors: [ ascii_composer, recognizer, key_binder, speller, punctuator, selector, navigator, express_editor ]
+  segmentors: [ ascii_segmentor, matcher, abc_segmentor, punct_segmentor, fallback_segmentor ]
+  translators: [ punct_translator, script_translator ]
+speller:
+  alphabet: "1234567890"
+  delimiter: " '"
+  algebra:
+    - erase/^hm$/
+    - erase/^m$/
+    - erase/^n$/
+    - erase/^ng$/
+    - derive/^([nl])ue$/$1ve/
+    - derive/^([jqxy])u/$1v/
+    - derive/un$/uen/
+    - derive/ui$/uei/
+    - derive/iu$/iou/
+    - derive/[abc]/2/
+    - derive/[def]/3/
+    - derive/[ghi]/4/
+    - derive/[jkl]/5/
+    - derive/[mno]/6/
+    - derive/[pqrs]/7/
+    - derive/[tuv]/8/
+    - derive/[wxyz]/9/
+translator:
+  dictionary: pinyin_simp
+  prism: t9_pinyin
+  enable_charset_filter: true
+  enable_sentence: true
+  enable_user_dict: true
+punctuator:
+  import_preset: default
+key_binder:
+  import_preset: default
+recognizer:
+  import_preset: default
