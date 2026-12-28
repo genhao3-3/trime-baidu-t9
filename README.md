@@ -4,6 +4,16 @@ SPDX-FileCopyrightText: 2015 - 2026 Rime community
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
 
+> **This is a personal fork of [osfans/trime](https://github.com/osfans/trime) (同文输入法), GPL-3.0.**
+>
+> What this fork changes, honestly:
+> - A Baidu-style nine-key (T9) layout theme: left punctuation column as independent cells, big main keys, right column backspace/enter/emoji/123, bottom row 中/En + space + symbols, column widths about left 13 / main 74 / right 13.
+> - A new `t9_pinyin` schema (digit-encoded pinyin, reusing the `pinyin_simp` dictionary, user-dictionary learning on). 26-key pinyin and English are kept.
+> - Trimmed schema list: double-pinyin schemes, shape-based schemes (Wubi/Zhengma/Xuma), Zhuyin, dialect schemas and simplified/traditional conversion are not enabled. Handwriting and voice input do not exist in upstream Trime either.
+> - Known limitations, not yet verified on a real device: the left column stays punctuation while composing — there is no Baidu-style pinyin disambiguation picker in the left column (disambiguation relies on the candidate bar); candidate quality, default theme selection and schema deployment have only been compile-verified, not device-tested.
+>
+> Everything else is upstream Trime. Upstream README follows.
+
 # Trime
 
 Rime IME for Android
