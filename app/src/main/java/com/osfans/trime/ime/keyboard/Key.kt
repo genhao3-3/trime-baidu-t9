@@ -293,10 +293,13 @@ class Key(
     fun getCode(behavior: KeyBehavior): Int = getAction(behavior)!!.code
 
     fun getLabel(): String = when {
+        // Custom key labels (e.g. ABC on a nine-key digit key) must stay
+        // visible regardless of ascii/punct state; the initial cached
+        // status can report ascii punct before Rime is ready and keys
+        // are not invalidated when the real status arrives.
         label.isNotEmpty() &&
             keyAction == click &&
-            !keyActions.containsKey(KeyBehavior.ASCII) &&
-            !rime.run { statusCached }.let { it.isAsciiMode || it.isAsciiPunct } -> label
+            !keyActions.containsKey(KeyBehavior.ASCII) -> label
 
         else -> keyAction!!.getLabel(parent) // 中文狀態顯示標籤
     }
