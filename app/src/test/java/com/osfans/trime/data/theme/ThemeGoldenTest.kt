@@ -30,21 +30,21 @@ class ThemeGoldenTest :
                     theme.name shouldBe "标准"
                     val style = theme.style
                     style.autoCaps shouldBe false
-                    style.candidateTextSize shouldBe 18f
-                    style.keyTextSize shouldBe 24f
+                    style.candidateTextSize shouldBe 22f
+                    style.keyTextSize shouldBe 26f
                     style.keyWidth shouldBe 10f
                     style.keyboardHeight shouldBe 250
                     style.keyboardHeightLand shouldBe 200
                 }
 
                 Then("style values referenced through anchors/aliases resolve to the anchored values") {
-                    // File defines height: {4: &jpgd4 48}, 6: &hgap 4, 7: &sgap 12, 1: &round1 6;
+                    // File defines height: {4: &jpgd4 48}, 6: &hgap 6, 7: &sgap 8, 1: &round1 10;
                     // style references them via *jpgd4 / *hgap / *sgap / *round1.
                     val style = theme.style
                     style.keyHeight shouldBe 48
-                    style.horizontalGap shouldBe 4
-                    style.verticalGap shouldBe 12
-                    style.roundCorner shouldBe 6f
+                    style.horizontalGap shouldBe 6
+                    style.verticalGap shouldBe 8
+                    style.roundCorner shouldBe 10f
                 }
 
                 Then("enter labels are decoded") {

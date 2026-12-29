@@ -16,12 +16,12 @@ height:
   3: &jpgd3 24 #颜文字键盘2
   4: &jpgd4 48 #主键盘
   5: &jpgd5 39.5 #符号键盘
-  6: &hgap 4 #键盘横缝大小
-  7: &sgap 12 #键盘竖缝大小
+  6: &hgap 6 #键盘横缝大小
+  7: &sgap 8 #键盘竖缝大小
 
 #键盘高度
 round_corner:
-  1: &round1 6 #按键圆角半径
+  1: &round1 10 #按键圆角半径
   2: &round2 0 #候选窗口圆角
   3: &round3 12 #回车键圆角
   
@@ -29,22 +29,22 @@ round_corner:
 style:
   auto_caps: false #自動句首大寫:true|false
   candidate_font: han.ttf  #候选字体
-  candidate_padding: 5  #候选项内边距
+  candidate_padding: 16  #候选项内边距
   candidate_spacing: 0.0  #候选分割线
-  candidate_text_size: 18  #候选字号
+  candidate_text_size: 22  #候选字号
   candidate_text_vertical_bias: 1.0 #候选文本垂直偏移位置（仅 overlay 模式使用，需要间隙空间足够，范围 0.0~1.0，0.0=top，0.5=center，1.0=bottom）
-  candidate_view_height: 28 #候选区高度
+  candidate_view_height: 44 #候选区高度
   comment_font: comment.ttf #编码提示字体
   comment_height: 12 #编码提示区高度（仅 top 模式约束高度，其余模式与 candidate_view_height 无区别）
   comment_position: right #编码提示布局位置：right / top / overlay
   comment_vertical_bias: 0.0 #编码提示垂直偏移位置（仅 overlay 模式使用，需要间隙空间足够，范围 0.0~1.0，0.0=top，0.5=center，1.0=bottom）
-  comment_text_size: 10 #编码提示字号
+  comment_text_size: 13 #编码提示字号
   hanb_font: hanb.ttf #扩充字体
   horizontal_gap: *hgap #键水平间距
   key_font: symbol.ttf #键盘字体
   key_height: *jpgd4 #键高
   key_long_text_size: 16 #长标签字号
-  key_text_size: 24 #键字号
+  key_text_size: 26 #键字号
   key_width: 10.0 #键宽，占屏幕宽的百分比
   label_text_size: 22 #标签字号
   label_font: label.ttf #编标签字体
@@ -61,7 +61,7 @@ style:
   round_corner: *round1 #按键圆角半径
   shadow_radius: 0.0 #按键阴影半径
   symbol_font: symbol.ttf #符号字体
-  symbol_text_size: 10 #符号字号
+  symbol_text_size: 14 #符号字号
   text_font: latin.ttf #编码字体
   vertical_gap: *sgap #键盘行距
   enter_label_mode: 0  #是否使用App提供的ActionLabel内容作为Enter键的文本（由于多数App没有适配ActionLable，实际影响不大）。0不使用，1只使用actionlabel，2优先使用，3当其他方式没有获得label时才读取actionlabel
@@ -75,12 +75,12 @@ style:
     default: Enter   # 定义默认Enter键的文本
 
 preedit:                  # 预编辑文本视图参数
-  horizontal_padding: 8     # 横向内边距（整数）
+  horizontal_padding: 12     # 横向内边距（整数）
 #  alpha: 0.8                 # 透明度（0-1，浮点）
   top_start_radius: 4       # 始上端圆角（浮点）
   top_end_radius: 4         # 末上端圆角（浮点）
   foreground:               # 前景样式
-    font_size: 16             # 预编辑字体大小（浮点）
+    font_size: 18             # 预编辑字体大小（浮点）
 
 window:               # 候选窗口（悬浮窗）参数
   insets:               # 窗口内边距
@@ -166,49 +166,49 @@ preset_color_schemes:
     name: "标准配色！"  #方案名称
     author: 风花絮 #作者信息
     dark_scheme: steam
-    back_color: *color2 #候选区背景状态栏
-    candidate_separator_color: *color2 #候选分割背景
-    candidate_text_color: *color1 #候选文本
-    comment_text_color: *color3 #提示
-    hilited_back_color: *color2 #高亮编码背景
-    hilited_candidate_back_color: *color6 #高亮候选背景
-    hilited_candidate_text_color: *color2 #高亮候选文本
-    hilited_comment_text_color: *color1 #高亮提示
-    hilited_key_back_color: *color6 #高亮按键背景
-    hilited_key_symbol_color: *color2 #高亮按键符号
-    hilited_key_text_color: *color1 #高亮按键文本
-    hilited_off_key_back_color: *color2 #高亮按键关闭状态背景
-    hilited_off_key_text_color: *color1 #高亮按键关闭状态文本
-    hilited_text_color: *color1 #高亮编码
-    key_back_color: *color2 #按键背景
-    key_symbol_color: *color8 #按键符号
-    key_text_color: *color1 #按键文本
-    keyboard_back_color: *color3 #键盘背景
-    label_color: *color6 #标签
-    off_key_back_color: *color4  #按键关闭状态背景
-    off_key_text_color: *color8 #按键关闭状态文本
-    preview_back_color: *color4 #按键提示背景
-    preview_text_color: *color6 #按键提示文本
-    text_color: *color6 #编码
-    text_back_color: *color2 #编码区背景
-    bkg: *color2 #空格键背景色
-    tkg: *color1 #空格键文字颜色
-    benter: *color6 #回车键背景色
-    tenter: *color2 #回车键文字颜色
-    bgn: *color4 #功能键背景色
-    tgn: *color2 #功能键文字颜色
-    bbs: *color4 #退格键背景色
-    tbs: *color2 #退格键文字颜色
-    baoe: *color2 #aoeiu背景色
-    taoe: *color6 #aoeiu文字颜色
-    bh1: *color2 #第一行背景色
-    th1: *color1 #第一行文字颜色
-    bh2: *color2 #第二行背景色
-    th2: *color1 #第二行文字颜色
-    bh3: *color2 #第三行背景色
-    th3: *color1 #第三行文字颜色
-    bh4: *color2 #第四行背景色
-    th4: *color1 #第四行文字颜色
+    back_color: 0xffe9eff3 #候选区背景状态栏
+    candidate_separator_color: 0xffe9eff3 #候选分割背景
+    candidate_text_color: 0xff263238 #候选文本
+    comment_text_color: 0xff607d8b #提示
+    hilited_back_color: 0xffdfe8ee #高亮编码背景
+    hilited_candidate_back_color: 0xffd7e3ea #高亮候选背景
+    hilited_candidate_text_color: 0xff102027 #高亮候选文本
+    hilited_comment_text_color: 0xff37474f #高亮提示
+    hilited_key_back_color: 0xffcfdde6 #高亮按键背景
+    hilited_key_symbol_color: 0xff546e7a #高亮按键符号
+    hilited_key_text_color: 0xff102027 #高亮按键文本
+    hilited_off_key_back_color: 0xffdfe8ee #高亮按键关闭状态背景
+    hilited_off_key_text_color: 0xff37474f #高亮按键关闭状态文本
+    hilited_text_color: 0xff102027 #高亮编码
+    key_back_color: 0xffffffff #按键背景
+    key_symbol_color: 0xff78909c #按键符号
+    key_text_color: 0xff263238 #按键文本
+    keyboard_back_color: 0xffe9eff3 #键盘背景
+    label_color: 0xff546e7a #标签
+    off_key_back_color: 0xffffffff  #按键关闭状态背景
+    off_key_text_color: 0xff546e7a #按键关闭状态文本
+    preview_back_color: 0xffffffff #按键提示背景
+    preview_text_color: 0xff263238 #按键提示文本
+    text_color: 0xff263238 #编码
+    text_back_color: 0xffdfe8ee #编码区背景
+    bkg: 0xffffffff #空格键背景色
+    tkg: 0xff263238 #空格键文字颜色
+    benter: 0xff2fa8a0 #回车键背景色
+    tenter: 0xffffffff #回车键文字颜色
+    bgn: 0xffffffff #功能键背景色
+    tgn: 0xff263238 #功能键文字颜色
+    bbs: 0xffffffff #退格键背景色
+    tbs: 0xff263238 #退格键文字颜色
+    baoe: 0xffffffff #aoeiu背景色
+    taoe: 0xff263238 #aoeiu文字颜色
+    bh1: 0xffffffff #第一行背景色
+    th1: 0xff263238 #第一行文字颜色
+    bh2: 0xffffffff #第二行背景色
+    th2: 0xff263238 #第二行文字颜色
+    bh3: 0xffffffff #第三行背景色
+    th3: 0xff263238 #第三行文字颜色
+    bh4: 0xffffffff #第四行背景色
+    th4: 0xff263238 #第四行文字颜色
 
 #--------配色开始----------------#
   yushe:
@@ -1083,22 +1083,22 @@ preset_keyboards:
     ascii_keyboard: letter
     keys: &baidu_t9_keys
       - {click: ',', label: '，', width: 13, key_text_size: "26"}
-      - {click: delimiter, label: 分词, label_symbol: "1", width: 24.67, key_text_size: "24"}
-      - {click: '2', label: ABC, label_symbol: "2", width: 24.67, key_text_size: "24"}
-      - {click: '3', label: DEF, label_symbol: "3", width: 24.67, key_text_size: "24"}
+      - {click: delimiter, label: 分词, label_symbol: "1", width: 24.67, key_text_size: "26"}
+      - {click: '2', label: ABC, label_symbol: "2", width: 24.67, key_text_size: "26"}
+      - {click: '3', label: DEF, label_symbol: "3", width: 24.67, key_text_size: "26"}
       - {click: BackSpace, width: 13}
 
       - {click: '.', label: '。', width: 13, key_text_size: "26"}
-      - {click: '4', label: GHI, label_symbol: "4", width: 24.67, key_text_size: "24"}
-      - {click: '5', label: JKL, label_symbol: "5", width: 24.67, key_text_size: "24"}
-      - {click: '6', label: MNO, label_symbol: "6", width: 24.67, key_text_size: "24"}
+      - {click: '4', label: GHI, label_symbol: "4", width: 24.67, key_text_size: "26"}
+      - {click: '5', label: JKL, label_symbol: "5", width: 24.67, key_text_size: "26"}
+      - {click: '6', label: MNO, label_symbol: "6", width: 24.67, key_text_size: "26"}
       - {click: Return, width: 13}
 
       - {click: '!', label: '！', width: 13, key_text_size: "26"}
-      - {click: '7', label: PQRS, label_symbol: "7", width: 24.67, key_text_size: "24"}
-      - {click: '8', label: TUV, label_symbol: "8", width: 24.67, key_text_size: "24"}
-      - {click: '9', label: WXYZ, label_symbol: "9", width: 24.67, key_text_size: "24"}
-      - {click: liquid_keyboard_emoji, width: 13, key_text_size: "24"}
+      - {click: '7', label: PQRS, label_symbol: "7", width: 24.67, key_text_size: "26"}
+      - {click: '8', label: TUV, label_symbol: "8", width: 24.67, key_text_size: "26"}
+      - {click: '9', label: WXYZ, label_symbol: "9", width: 24.67, key_text_size: "26"}
+      - {click: liquid_keyboard_emoji, width: 13, key_text_size: "26"}
 
       - {click: '?', label: '？', width: 13, key_text_size: "26"}
       - {click: Keyboard_t9_en, width: 18.5, key_text_size: "18"}
@@ -1126,46 +1126,46 @@ preset_keyboards:
     ascii_mode: 0
     reset_ascii_mode: true
     keys: &qwerty26_keys
-      - {click: q, long_click: 1, key_back_color: bh1, key_text_color: th1}
-      - {click: w, long_click: 2, key_back_color: bh1, key_text_color: th1}
-      - {click: e, long_click: 3, key_back_color: bh1, key_text_color: th1}
-      - {click: r, long_click: 4, key_back_color: bh1, key_text_color: th1}
-      - {click: t, long_click: 5, key_back_color: bh1, key_text_color: th1}
-      - {click: y, long_click: 6, key_back_color: bh1, key_text_color: th1}
-      - {click: u, long_click: 7, key_back_color: bh1, key_text_color: th1}
-      - {click: i, long_click: 8, key_back_color: bh1, key_text_color: th1}
-      - {click: o, long_click: 9, key_back_color: bh1, key_text_color: th1}
-      - {click: p, long_click: 0, key_back_color: bh1, key_text_color: th1}
+      - {click: q, key_text_size: "28", long_click: 1, key_back_color: bh1, key_text_color: th1}
+      - {click: w, key_text_size: "28", long_click: 2, key_back_color: bh1, key_text_color: th1}
+      - {click: e, key_text_size: "28", long_click: 3, key_back_color: bh1, key_text_color: th1}
+      - {click: r, key_text_size: "28", long_click: 4, key_back_color: bh1, key_text_color: th1}
+      - {click: t, key_text_size: "28", long_click: 5, key_back_color: bh1, key_text_color: th1}
+      - {click: y, key_text_size: "28", long_click: 6, key_back_color: bh1, key_text_color: th1}
+      - {click: u, key_text_size: "28", long_click: 7, key_back_color: bh1, key_text_color: th1}
+      - {click: i, key_text_size: "28", long_click: 8, key_back_color: bh1, key_text_color: th1}
+      - {click: o, key_text_size: "28", long_click: 9, key_back_color: bh1, key_text_color: th1}
+      - {click: p, key_text_size: "28", long_click: 0, key_back_color: bh1, key_text_color: th1}
 
       - {width: 5, key_back_color: bh2, key_text_color: th2}
-      - {click: a, long_click: select_all, key_back_color: bh2, key_text_color: th2}
-      - {click: s, long_click: '@', key_back_color: bh2, key_text_color: th2}
-      - {click: d, long_click: '#', key_back_color: bh2, key_text_color: th2}
-      - {click: f, long_click: '$', key_back_color: bh2, key_text_color: th2}
-      - {click: g, long_click: '%', swipe_down: "date_time", key_back_color: bh2, key_text_color: th2}
-      - {click: h, long_click: '!', swipe_down: "+", key_back_color: bh2, key_text_color: th2}
-      - {click: j, long_click: '&', swipe_down: "-", key_back_color: bh2, key_text_color: th2}
-      - {click: k, long_click: '*', swipe_down: "_", key_back_color: bh2, key_text_color: th2}
-      - {click: l, long_click: '(){Left}', swipe_down: "=", key_back_color: bh2, key_text_color: th2}
+      - {click: a, key_text_size: "28", long_click: select_all, key_back_color: bh2, key_text_color: th2}
+      - {click: s, key_text_size: "28", long_click: '@', key_back_color: bh2, key_text_color: th2}
+      - {click: d, key_text_size: "28", long_click: '#', key_back_color: bh2, key_text_color: th2}
+      - {click: f, key_text_size: "28", long_click: '$', key_back_color: bh2, key_text_color: th2}
+      - {click: g, key_text_size: "28", long_click: '%', key_back_color: bh2, key_text_color: th2}
+      - {click: h, key_text_size: "28", long_click: '!', key_back_color: bh2, key_text_color: th2}
+      - {click: j, key_text_size: "28", long_click: '&', key_back_color: bh2, key_text_color: th2}
+      - {click: k, key_text_size: "28", long_click: '*', key_back_color: bh2, key_text_color: th2}
+      - {click: l, key_text_size: "28", long_click: '(){Left}', key_back_color: bh2, key_text_color: th2}
       - {width: 5, key_back_color: bh2, key_text_color: th2}
 
       - {click: Shift_L, label_symbol: " ", long_click: Shift_L, double_click: Shift_L3, composing: delimiter, width: 15, hilited_key_back_color: benter, key_back_color: bbs, key_text_color: tbs}
-      - {click: z, long_click: '`', swipe_down: '[]{Left}', key_back_color: bh3, key_text_color: th3}
-      - {click: x, long_click: cut, swipe_down: '{}{Left}', key_back_color: bh3, key_text_color: th3}
-      - {click: c, long_click: copy, swipe_down: ' ', key_back_color: bh3, key_text_color: th3}
-      - {click: v, long_click: paste_clip, swipe_down: paste, key_back_color: bh3, key_text_color: th3}
-      - {click: b, long_click: ";", swipe_down: "\\", key_back_color: bh3, key_text_color: th3}
-      - {click: n, long_click: ":", key_back_color: bh3, key_text_color: th3}
-      - {click: m, long_click: '?', swipe_down: "|", key_back_color: bh3, key_text_color: th3}
+      - {click: z, key_text_size: "28", long_click: '`', swipe_down: '[]{Left}', key_back_color: bh3, key_text_color: th3}
+      - {click: x, key_text_size: "28", long_click: cut, swipe_down: '{}{Left}', key_back_color: bh3, key_text_color: th3}
+      - {click: c, key_text_size: "28", long_click: copy, swipe_down: ' ', key_back_color: bh3, key_text_color: th3}
+      - {click: v, key_text_size: "28", long_click: paste_clip, key_back_color: bh3, key_text_color: th3}
+      - {click: b, key_text_size: "28", long_click: ";", key_back_color: bh3, key_text_color: th3}
+      - {click: n, key_text_size: "28", long_click: ":", key_back_color: bh3, key_text_color: th3}
+      - {click: m, key_text_size: "28", long_click: '?', key_back_color: bh3, key_text_color: th3}
       - {click: BackSpace2, width: 15, key_back_color: bbs, key_text_color: tbs}
 
       - {click: Keyboard_number, long_click: Menu, width: 12.5, key_back_color: bgn, key_text_color: tgn}
-      - {click: Keyboard_bqrw, label_symbol: "简洁", long_click: "{hide_key_symbol}{hide_key_hint}", swipe_down: Color_switch, swipe_up: Color_switch, width: 12.5, key_text_size: "18", key_back_color: bgn, key_text_color: tgn}
+      - {click: Keyboard_bqrw, label_symbol: "简洁", long_click: "{hide_key_symbol}{hide_key_hint}", width: 12.5, key_text_size: "18", key_back_color: bgn, key_text_color: tgn}
       - {click: ',', label: '，', long_click: '<>{Left}', key_back_color: bh4, key_text_color: th4}
-      - {click: space, long_click: Mode_switch, swipe_left: "Left", swipe_right: "Right", swipe_up: Schema_switchcn, width: 30, key_back_color: bkg, key_text_color: tkg}
+      - {click: space, long_click: Mode_switch, width: 30, key_back_color: bkg, key_text_color: tkg}
       - {click: '.', label: '。', long_click: clipboard_window, key_back_color: bh4, key_text_color: th4}
       - {click: '/', long_click: liquid_keyboard_switch , key_text_size: "18", key_back_color: bh4, key_text_color: th4}
-      - {click: Return, label_symbol: "wiki", popup: ["TrimeWiki", "Settings"], composing: Return1, swipe_up: Escape, width: 15, key_back_color: benter, key_text_color: tenter}
+      - {click: Return, label_symbol: "wiki", popup: ["TrimeWiki", "Settings"], composing: Return1, width: 15, key_back_color: benter, key_text_color: tenter}
 
   pinyin_simp:
     author: "暖暖"
@@ -1184,46 +1184,46 @@ preset_keyboards:
     reset_ascii_mode: true
     keys:
     
-      - {click: q, long_click: 1, key_back_color: bh1, key_text_color: th1}
-      - {click: w, long_click: 2, key_back_color: bh1, key_text_color: th1}
-      - {click: e, long_click: 3, key_back_color: bh1, key_text_color: th1}
-      - {click: r, long_click: 4, key_back_color: bh1, key_text_color: th1}
-      - {click: t, long_click: 5, key_back_color: bh1, key_text_color: th1}
-      - {click: y, long_click: 6, key_back_color: bh1, key_text_color: th1}
-      - {click: u, long_click: 7, key_back_color: bh1, key_text_color: th1}
-      - {click: i, long_click: 8, key_back_color: bh1, key_text_color: th1}
-      - {click: o, long_click: 9, key_back_color: bh1, key_text_color: th1}
-      - {click: p, long_click: 0, key_back_color: bh1, key_text_color: th1}
+      - {click: q, key_text_size: "28", long_click: 1, key_back_color: bh1, key_text_color: th1}
+      - {click: w, key_text_size: "28", long_click: 2, key_back_color: bh1, key_text_color: th1}
+      - {click: e, key_text_size: "28", long_click: 3, key_back_color: bh1, key_text_color: th1}
+      - {click: r, key_text_size: "28", long_click: 4, key_back_color: bh1, key_text_color: th1}
+      - {click: t, key_text_size: "28", long_click: 5, key_back_color: bh1, key_text_color: th1}
+      - {click: y, key_text_size: "28", long_click: 6, key_back_color: bh1, key_text_color: th1}
+      - {click: u, key_text_size: "28", long_click: 7, key_back_color: bh1, key_text_color: th1}
+      - {click: i, key_text_size: "28", long_click: 8, key_back_color: bh1, key_text_color: th1}
+      - {click: o, key_text_size: "28", long_click: 9, key_back_color: bh1, key_text_color: th1}
+      - {click: p, key_text_size: "28", long_click: 0, key_back_color: bh1, key_text_color: th1}
 
       - {width: 5, key_back_color: bh2, key_text_color: th2}
-      - {click: a, long_click: select_all, key_back_color: bh2, key_text_color: th2}
-      - {click: s, long_click: '@', key_back_color: bh2, key_text_color: th2}
-      - {click: d, long_click: '#', key_back_color: bh2, key_text_color: th2}
-      - {click: f, long_click: '$', key_back_color: bh2, key_text_color: th2}
-      - {click: g, long_click: '%', swipe_down: "date_time", key_back_color: bh2, key_text_color: th2}
-      - {click: h, long_click: '!', swipe_down: "+", key_back_color: bh2, key_text_color: th2}
-      - {click: j, long_click: '&', swipe_down: "-", key_back_color: bh2, key_text_color: th2}
-      - {click: k, long_click: '*', swipe_down: "_", key_back_color: bh2, key_text_color: th2}
-      - {click: l, long_click: '(){Left}', swipe_down: "=", key_back_color: bh2, key_text_color: th2}
+      - {click: a, key_text_size: "28", long_click: select_all, key_back_color: bh2, key_text_color: th2}
+      - {click: s, key_text_size: "28", long_click: '@', key_back_color: bh2, key_text_color: th2}
+      - {click: d, key_text_size: "28", long_click: '#', key_back_color: bh2, key_text_color: th2}
+      - {click: f, key_text_size: "28", long_click: '$', key_back_color: bh2, key_text_color: th2}
+      - {click: g, key_text_size: "28", long_click: '%', key_back_color: bh2, key_text_color: th2}
+      - {click: h, key_text_size: "28", long_click: '!', key_back_color: bh2, key_text_color: th2}
+      - {click: j, key_text_size: "28", long_click: '&', key_back_color: bh2, key_text_color: th2}
+      - {click: k, key_text_size: "28", long_click: '*', key_back_color: bh2, key_text_color: th2}
+      - {click: l, key_text_size: "28", long_click: '(){Left}', key_back_color: bh2, key_text_color: th2}
       - {width: 5, key_back_color: bh2, key_text_color: th2}
 
       - {click: Shift_L, composing: delimiter, width: 15, hilited_key_back_color: benter, key_back_color: bbs, key_text_color: tbs}
-      - {click: z, long_click: '`', swipe_down: '[]{Left}', key_back_color: bh3, key_text_color: th3}
-      - {click: x, long_click: cut, swipe_down: '{}{Left}', key_back_color: bh3, key_text_color: th3}
-      - {click: c, long_click: copy, swipe_down: ' ', key_back_color: bh3, key_text_color: th3}
-      - {click: v, long_click: paste_clip, swipe_down: paste, key_back_color: bh3, key_text_color: th3}
-      - {click: b, long_click: ";", swipe_down: "\\", key_back_color: bh3, key_text_color: th3}
-      - {click: n, long_click: ":", key_back_color: bh3, key_text_color: th3}
-      - {click: m, long_click: '?', swipe_down: "|", key_back_color: bh3, key_text_color: th3}
+      - {click: z, key_text_size: "28", long_click: '`', swipe_down: '[]{Left}', key_back_color: bh3, key_text_color: th3}
+      - {click: x, key_text_size: "28", long_click: cut, swipe_down: '{}{Left}', key_back_color: bh3, key_text_color: th3}
+      - {click: c, key_text_size: "28", long_click: copy, swipe_down: ' ', key_back_color: bh3, key_text_color: th3}
+      - {click: v, key_text_size: "28", long_click: paste_clip, key_back_color: bh3, key_text_color: th3}
+      - {click: b, key_text_size: "28", long_click: ";", key_back_color: bh3, key_text_color: th3}
+      - {click: n, key_text_size: "28", long_click: ":", key_back_color: bh3, key_text_color: th3}
+      - {click: m, key_text_size: "28", long_click: '?', key_back_color: bh3, key_text_color: th3}
       - {click: BackSpace, width: 15, key_back_color: bbs, key_text_color: tbs}
 
       - {click: Keyboard_number, long_click: Menu, width: 12.5, key_back_color: bgn, key_text_color: tgn}
       - {click: Keyboard_t9_cn, width: 12.5, key_text_size: "18", key_back_color: bgn, key_text_color: tgn}
       - {click: ',', label: '，', long_click: '<>{Left}', key_back_color: bh4, key_text_color: th4}
-      - {label: '空格', click: space, long_click: space_R2, swipe_left: "Left", swipe_right: "Right", swipe_up: Keyboard_fbj, width: 30, key_back_color: bkg, key_text_color: tkg}
+      - {label: '空格', click: space, long_click: space_R2, width: 30, key_back_color: bkg, key_text_color: tkg}
       - {click: '.', label: '。', long_click: Keyboard_kao, key_back_color: bh4, key_text_color: th4}
       - {click: space_R2, long_click: liquid_keyboard_switch, key_text_size: "18", key_back_color: bh4, key_text_color: th4}
-      - {click: Return, composing: Return1, swipe_up: Escape, width: 15, key_back_color: benter, key_text_color: tenter}
+      - {click: Return, composing: Return1, width: 15, key_back_color: benter, key_text_color: tenter}
 
   number:
     author: "暖暖"
