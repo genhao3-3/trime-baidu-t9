@@ -55,6 +55,7 @@ import com.osfans.trime.data.theme.ThemeManager
 import com.osfans.trime.data.theme.ThemeScope
 import com.osfans.trime.ime.composition.CandidatesView
 import com.osfans.trime.ime.feedback.InputFeedbackManager
+import com.osfans.trime.ime.fork.CommonCharFilter
 import com.osfans.trime.ime.fork.StickerStore
 import com.osfans.trime.receiver.RimeIntentReceiver
 import com.osfans.trime.util.PackageNameCache
@@ -500,6 +501,7 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
 
     /** The back key collapsed the expanded candidates, so its release is ours too. */
     private var backKeyConsumed = false
+    private var spaceSelectConsumed = false
 
     private fun updateDecorLocation() {
         contentSize[0] = contentView.width.toFloat()
@@ -963,6 +965,41 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
     }
 
     private fun forwardKeyEvent(event: KeyEvent): Boolean {
+        // Hardware space follows the on-screen space: with the common-char
+        // sort on, plain space picks the sorted first candidate instead of
+        // the engine-highlighted rare one. The matching release is swallowed
+        // so Rime never sees a release whose press it did not get.
+        if (event.keyCode == KeyEvent.KEYCODE_SPACE) {
+            if (event.action == KeyEvent.ACTION_UP && spaceSelectConsumed) {
+                spaceSelectConsumed = false
+                return true
+            }
+            val plain = event.metaState and
+                (
+                    KeyEvent.META_SHIFT_ON or KeyEvent.META_CTRL_ON or
+                        KeyEvent.META_ALT_ON or KeyEvent.META_META_ON
+                    ) == 0
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0 && plain) {
+                val target = CommonCharFilter.spaceTargetIndex()
+                if (target > 0) {
+                    spaceSelectConsumed = true
+                    postRimeJob {
+                        val picked = statusCached.isComposing &&
+                            !statusCached.isAsciiMode && hasMenu &&
+                            selectCandidate(target, global = true)
+                        if (!picked) {
+                            // Stale target: fall back to the engine space.
+                            processKey(
+                                KeyValue.fromKeyEvent(event),
+                                KeyModifiers.fromKeyEvent(event),
+                                isVirtual = false,
+                            )
+                        }
+                    }
+                    return true
+                }
+            }
+        }
         val keyVal = KeyValue.fromKeyEvent(event)
         if (keyVal.value != RimeKeyMapping.RimeKey_VoidSymbol) {
             val modifiers = KeyModifiers.fromKeyEvent(event)

@@ -25,6 +25,7 @@ import com.osfans.trime.data.theme.model.LiquidKeyboard
 import com.osfans.trime.ime.core.TrimeInputMethodService
 import com.osfans.trime.ime.dialog.EnabledSchemaPickerDialog
 import com.osfans.trime.ime.feedback.InputFeedbackManager
+import com.osfans.trime.ime.fork.CommonCharFilter
 import com.osfans.trime.ime.keyboard.KeyboardPage
 import com.osfans.trime.ime.page.InputNavigator
 import com.osfans.trime.ime.page.InputRoute
@@ -408,6 +409,19 @@ class CommonKeyboardActionListener(override val di: DI) : DIAware {
                     if (service.hookKeyboard(keyEventCode, m)) {
                         Timber.d("handleKey: hook")
                         return@postRimeJob
+                    }
+                    // Common-char sort: plain space picks the sorted first
+                    // candidate instead of the engine-highlighted rare one.
+                    // Modified space (Shift+space toggles etc.) is untouched.
+                    if (keyEventCode == KeyEvent.KEYCODE_SPACE && m == 0) {
+                        val target = CommonCharFilter.spaceTargetIndex()
+                        if (target > 0 && statusCached.isComposing &&
+                            !statusCached.isAsciiMode && hasMenu &&
+                            selectCandidate(target, global = true)
+                        ) {
+                            Timber.d("handleKey: space selects sorted first " + target)
+                            return@postRimeJob
+                        }
                     }
                     if (processKey(value, modifiers)) {
                         Timber.d("handleKey: processKey")

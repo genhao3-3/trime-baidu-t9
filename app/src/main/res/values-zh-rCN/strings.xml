@@ -281,8 +281,8 @@
     <string name="candidates_backspace">退格</string>
     <string name="candidates_page_up">上一页候选</string>
     <string name="candidates_page_down">下一页候选</string>
-    <string name="common_chars_only">只显示常用字</string>
-    <string name="common_chars_only_summary">含生僻字的候选不显示</string>
+    <string name="common_chars_only">常用字优先</string>
+    <string name="common_chars_only_summary">含生僻字的候选排到后面，不隐藏</string>
     <string name="decor_overlay">键盘装饰层</string>
     <string name="decor_character">装饰角色</string>
     <string name="decor_opacity">装饰透明度</string>

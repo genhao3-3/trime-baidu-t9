@@ -33,7 +33,7 @@ open class CompactCandidateViewAdapter(
     var highlightedIdx: Int = -1
         private set
 
-    /** Display position -> engine original index (common-char filter mapping). */
+    /** Display position -> engine original index (common-char sort mapping). */
     var originalIndices: List<Int> = emptyList()
         private set
 

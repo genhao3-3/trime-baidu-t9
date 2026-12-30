@@ -202,11 +202,21 @@ class CompactCandidateDelegate(override val di: DI) :
         }
 
         adapter.updateLayoutParams(layoutMinWidth, layoutFlexGrow)
-        // Common-char filter (shell display filter, engine untouched):
+        // Common-char first (shell display sort, engine untouched): rare
+        // candidates move to the end instead of being hidden, and the
         // display list keeps original indices for selection mapping.
         val displayIndices = CommonCharFilter.displayIndices(candidates.map { it.text })
         val displayCandidates = displayIndices.map { candidates[it] }.toTypedArray()
-        adapter.updateCandidates(displayCandidates, total, highlighted, displayIndices)
+        // While the engine highlight is still on the first candidate, the
+        // visual highlight (and space) follow the sorted first candidate;
+        // once the user moves the highlight, it stays where they put it.
+        val effectiveHighlighted = if (highlighted == 0) {
+            displayIndices.firstOrNull() ?: highlighted
+        } else {
+            highlighted
+        }
+        CommonCharFilter.updateSpaceTarget(displayIndices, highlighted)
+        adapter.updateCandidates(displayCandidates, total, effectiveHighlighted, displayIndices)
 
         // An empty list may not trigger `FlexboxLayoutManager#onLayoutCompleted()`.
         if (candidates.isEmpty()) {
