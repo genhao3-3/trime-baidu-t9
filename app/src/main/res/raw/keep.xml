@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/usagi_head,@drawable/decor_blackcat,@drawable/decor_chiikawa,@drawable/decor_hachiware,@drawable/decor_shiba,@drawable/decor_hamster,@drawable/decor_penguin,@drawable/decor_panda,@drawable/decor_fox" />
