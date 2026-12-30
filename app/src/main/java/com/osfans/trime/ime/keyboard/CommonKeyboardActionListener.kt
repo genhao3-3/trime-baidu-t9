@@ -209,12 +209,7 @@ class CommonKeyboardActionListener(override val di: DI) : DIAware {
                     navigator.open(InputRoute.Clipboard())
                     return
                 }
-                val liquidTagList = theme.liquidKeyboard.getTagList()
-                val index = liquidTagList.indexOfFirst { tag ->
-                    tag.label == arg || runCatching {
-                        LiquidKeyboard.DataType.valueOf(arg.uppercase())
-                    }.getOrNull() == tag.type
-                }
+                val index = liquidPage.indexOfOption(arg)
 
                 if (index >= 0) {
                     navigator.open(InputRoute.Liquid)

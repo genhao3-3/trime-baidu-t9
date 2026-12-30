@@ -22,6 +22,7 @@ import com.osfans.trime.data.theme.ThemeScope
 import com.osfans.trime.ime.broadcast.InputBroadcastReceiver
 import com.osfans.trime.ime.candidates.unrolled.decoration.FlexboxVerticalDecoration
 import com.osfans.trime.ime.core.InputView
+import com.osfans.trime.ime.fork.CommonCharFilter
 import org.kodein.di.DI
 import org.kodein.di.DIAware
 import org.kodein.di.instance
@@ -88,10 +89,16 @@ class CompactCandidateDelegate(override val di: DI) :
     val adapter by lazy {
         CompactCandidateViewAdapter(scope).apply {
             setOnItemClickListener { _, _, position ->
-                rime.launchOnReady { it.selectCandidate(position, global = true) }
+                val original = originalIndex(position)
+                rime.launchOnReady { it.selectCandidate(original, global = true) }
             }
             setOnItemLongClickListener { _, view, position ->
-                inputView.showCandidateActionMenu(position, items[position].text, view, global = true)
+                inputView.showCandidateActionMenu(
+                    originalIndex(position),
+                    items[position].text,
+                    view,
+                    global = true,
+                )
                 true
             }
         }
@@ -120,6 +127,19 @@ class CompactCandidateDelegate(override val di: DI) :
                         }
                     } else {
                         secondLayoutPassNeeded = false
+                    }
+                }
+                // Hide a partially clipped last candidate instead of letting
+                // it crowd the expand arrow (yuyan batch6 logic): a candidate
+                // whose right edge passes the row width is invisible and
+                // untappable until reached via the expanded page.
+                val rowWidth = width
+                if (rowWidth > 0) {
+                    for (i in 0 until cnt) {
+                        val child = getChildAt(i) ?: continue
+                        val clipped = child.right > rowWidth + 1
+                        child.visibility = if (clipped) android.view.View.INVISIBLE else android.view.View.VISIBLE
+                        child.isClickable = !clipped
                     }
                 }
                 // The row does not scroll, so a candidate that is not laid out
@@ -182,7 +202,11 @@ class CompactCandidateDelegate(override val di: DI) :
         }
 
         adapter.updateLayoutParams(layoutMinWidth, layoutFlexGrow)
-        adapter.updateCandidates(candidates, total, highlighted)
+        // Common-char filter (shell display filter, engine untouched):
+        // display list keeps original indices for selection mapping.
+        val displayIndices = CommonCharFilter.displayIndices(candidates.map { it.text })
+        val displayCandidates = displayIndices.map { candidates[it] }.toTypedArray()
+        adapter.updateCandidates(displayCandidates, total, highlighted, displayIndices)
 
         // An empty list may not trigger `FlexboxLayoutManager#onLayoutCompleted()`.
         if (candidates.isEmpty()) {

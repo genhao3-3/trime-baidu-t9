@@ -481,3 +481,7 @@ app/src/main/jni/boost/
 # kotlin
 .kotlin
 
+
+# decor assets optional, not distributed
+app/src/main/res/drawable-nodpi/usagi_head.webp
+app/src/main/res/drawable-nodpi/decor_*.webp

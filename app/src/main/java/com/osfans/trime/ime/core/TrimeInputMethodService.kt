@@ -25,7 +25,13 @@ import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import android.view.inputmethod.CursorAnchorInfo
+import android.content.ClipDescription
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
+import android.view.inputmethod.InputContentInfo
+import android.widget.Toast
+import com.osfans.trime.ime.fork.StickerStore
+import java.io.File
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InlineSuggestionsRequest
 import android.view.inputmethod.InlineSuggestionsResponse
@@ -803,6 +809,39 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
         lastCommittedText = text
         composingText = ""
         InputFeedbackManager.textCommitSpeak(text)
+    }
+
+
+    /**
+     * Sends a custom sticker image/GIF via commitContent (yuyan logic).
+     * Returns false with a toast when the editor does not accept the mime type.
+     */
+    fun commitSticker(file: File): Boolean {
+        val ic = currentInputConnection ?: return false
+        val mime = StickerStore.mimeType(file)
+        val supported = currentInputEditorInfo?.contentMimeTypes?.any {
+            ClipDescription.compareMimeTypes(mime, it)
+        } ?: false
+        if (!supported) {
+            Toast.makeText(this, "当前应用不支持发送表情图片", Toast.LENGTH_SHORT).show()
+            return false
+        }
+        return try {
+            val uri = StickerStore.uriFor(this, file)
+            val info = InputContentInfo(uri, ClipDescription("sticker", arrayOf(mime)), null)
+            val ok = ic.commitContent(
+                info,
+                InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION,
+                null,
+            )
+            if (!ok) {
+                Toast.makeText(this, "表情发送失败", Toast.LENGTH_SHORT).show()
+            }
+            ok
+        } catch (e: Exception) {
+            Toast.makeText(this, "表情发送失败", Toast.LENGTH_SHORT).show()
+            false
+        }
     }
 
     /**

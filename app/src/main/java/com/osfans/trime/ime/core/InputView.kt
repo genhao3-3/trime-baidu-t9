@@ -9,7 +9,9 @@ import android.annotation.SuppressLint
 import android.graphics.Rect
 import android.os.Build
 import android.view.ContextThemeWrapper
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InlineSuggestionsResponse
@@ -32,6 +34,8 @@ import com.osfans.trime.ime.broadcast.InputBroadcaster
 import com.osfans.trime.ime.candidates.compact.CompactCandidateDelegate
 import com.osfans.trime.ime.candidates.popup.PopupCandidatesMode
 import com.osfans.trime.ime.composition.PreeditDelegate
+import com.osfans.trime.ime.fork.DecorOverlayView
+import com.osfans.trime.ime.keyboard.KeyView
 import com.osfans.trime.ime.keyboard.CommonKeyboardActionListener
 import com.osfans.trime.ime.keyboard.FloatingKeyboardDelegate
 import com.osfans.trime.ime.keyboard.FloatingKeyboardGeometry
@@ -211,6 +215,66 @@ class InputView(
 
     val keyboardView: View
 
+    /** Decor overlay （动物扒键盘）, zero-placeholder, touch-transparent. */
+    private val decorOverlay = DecorOverlayView(context).apply {
+        elevation = dp(8).toFloat()
+    }
+
+    private fun applyDecorPrefs() {
+        val kb = prefs.keyboard
+        decorOverlay.visibility = if (kb.decorEnable.getValue()) View.VISIBLE else View.GONE
+        decorOverlay.character = kb.decorCharacter.getValue()
+        decorOverlay.opacityPercent = kb.decorOpacity.getValue()
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (decorOverlay.visibility == View.VISIBLE) {
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE,
+                MotionEvent.ACTION_POINTER_DOWN -> {
+                    val center = findKeyCenter(ev.x, ev.y)
+                    if (center != null) {
+                        decorOverlay.pawTo(center.first, center.second)
+                    } else {
+                        decorOverlay.pawTo(ev.x - decorOverlay.left, ev.y - decorOverlay.top)
+                    }
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> decorOverlay.pawRelease()
+            }
+        }
+        return super.dispatchTouchEvent(ev)
+    }
+
+    /** Center of the KeyView under (x, y) in decor-overlay coordinates. */
+    private fun findKeyCenter(x: Float, y: Float): Pair<Float, Float>? {
+        val decorLoc = IntArray(2)
+        decorOverlay.getLocationInWindow(decorLoc)
+        val selfLoc = IntArray(2)
+        getLocationInWindow(selfLoc)
+        val windowX = selfLoc[0] + x
+        val windowY = selfLoc[1] + y
+        var best: Pair<Float, Float>? = null
+        fun walk(view: View) {
+            if (best != null) return
+            if (view is KeyView && view.isShown) {
+                val loc = IntArray(2)
+                view.getLocationInWindow(loc)
+                if (windowX >= loc[0] && windowX < loc[0] + view.width &&
+                    windowY >= loc[1] && windowY < loc[1] + view.height
+                ) {
+                    best = (loc[0] + view.width / 2f - decorLoc[0]) to
+                        (loc[1] + view.height / 2f - decorLoc[1])
+                    return
+                }
+            }
+            if (view is ViewGroup) {
+                for (i in 0 until view.childCount) walk(view.getChildAt(i))
+            }
+        }
+        walk(keyboardView)
+        return best
+    }
+
     /** Restyles colors after a scheme switch without rebuilding the view tree. */
     fun refreshColors() {
         refreshKeyboardBackground()
@@ -259,6 +323,7 @@ class InputView(
 
         keyboardView =
             constraintLayout {
+                id = View.generateViewId()
                 isMotionEventSplittingEnabled = true
                 add(
                     keyboardBackground,
@@ -352,6 +417,22 @@ class InputView(
             },
         )
 
+        // Decor overlay covers exactly the keyboard area (zero placeholder:
+        // constraints only, it never participates in measuring the keyboard).
+        add(
+            decorOverlay,
+            androidx.constraintlayout.widget.ConstraintLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                0,
+            ).apply {
+                topToTop = keyboardView.id
+                bottomToBottom = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID
+                startToStart = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID
+                endToEnd = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID
+            },
+        )
+        applyDecorPrefs()
+
         floatingKeyboard.attach(this, keyboardView) { updateKeyboardSize() }
         floatingKeyboard.setOnFloatingScaleChanged { applyFloatingChrome() }
 
@@ -442,6 +523,7 @@ class InputView(
         restarting: Boolean = false,
     ) {
         updateEnterKeyLabel(info)
+        applyDecorPrefs()
         broadcaster.onStartInput(info)
         if (!restarting) {
             navigator.resetTo(InputRoute.Keyboard)

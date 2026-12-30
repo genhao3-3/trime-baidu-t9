@@ -178,6 +178,15 @@ class AppPrefs(
             const val HOOK_SHIFT_SYMBOL = "hook_shift_symbol"
             const val HOOK_SHIFT_ARROW = "hook_shift_arrow"
 
+            const val COMMON_CHARS_ONLY = "common_chars_only_enable"
+            const val DECOR_ENABLE = "decor_overlay_enable"
+            const val DECOR_CHARACTER = "decor_character"
+            const val DECOR_OPACITY = "decor_opacity"
+            const val EMOJI_TAB_1 = "emoji_tab_1"
+            const val EMOJI_TAB_2 = "emoji_tab_2"
+            const val EMOJI_TAB_3 = "emoji_tab_3"
+            const val EMOJI_TAB_4 = "emoji_tab_4"
+
             const val MAX_SPAN_COUNT = "max_span_count"
             const val MAX_SPAN_COUNT_LANDSCAPE = "max_span_count_landscape"
             const val HORIZONTAL_CANDIDATE_MODE = "horizontal_candidate_mode"
@@ -350,6 +359,59 @@ class AppPrefs(
                 shared.getString(HORIZONTAL_CANDIDATE_MODE, null) ==
                     CompactCandidateMode.AUTO_FILL.name
             },
+        )
+
+
+        // ---- 语燕 fork 逻辑对齐（常用字/装饰层/表情页签顺序）----
+        val commonCharsOnly = switch(
+            R.string.common_chars_only,
+            COMMON_CHARS_ONLY,
+            true,
+            R.string.common_chars_only_summary,
+        )
+        val decorEnable = switch(R.string.decor_overlay, DECOR_ENABLE, true)
+        val decorCharacter = list(
+            R.string.decor_character,
+            DECOR_CHARACTER,
+            "usagi",
+            { listOf("usagi", "blackcat", "chiikawa", "hachiware", "shiba", "hamster", "penguin", "panda", "fox") },
+            { listOf("乌萨奇", "黑猫", "吉伊", "小八", "柴犬", "仓鼠", "企鹅", "熊猫", "狐狸") },
+        ) { decorEnable.getValue() }
+        val decorOpacity = int(
+            R.string.decor_opacity,
+            DECOR_OPACITY,
+            100,
+            10,
+            100,
+            "%",
+        ) { decorEnable.getValue() }
+        val emojiTab1 = list(
+            R.string.emoji_tab_1,
+            EMOJI_TAB_1,
+            "history",
+            { listOf("history", "emoji", "emoji_full", "stickers") },
+            { listOf("最近", "热门", "笑脸", "我的表情") },
+        )
+        val emojiTab2 = list(
+            R.string.emoji_tab_2,
+            EMOJI_TAB_2,
+            "emoji",
+            { listOf("history", "emoji", "emoji_full", "stickers") },
+            { listOf("最近", "热门", "笑脸", "我的表情") },
+        )
+        val emojiTab3 = list(
+            R.string.emoji_tab_3,
+            EMOJI_TAB_3,
+            "emoji_full",
+            { listOf("history", "emoji", "emoji_full", "stickers") },
+            { listOf("最近", "热门", "笑脸", "我的表情") },
+        )
+        val emojiTab4 = list(
+            R.string.emoji_tab_4,
+            EMOJI_TAB_4,
+            "stickers",
+            { listOf("history", "emoji", "emoji_full", "stickers") },
+            { listOf("最近", "热门", "笑脸", "我的表情") },
         )
 
         val hookCtrlA = switch(R.string.hook_ctrl_a, HOOK_CTRL_A, false)

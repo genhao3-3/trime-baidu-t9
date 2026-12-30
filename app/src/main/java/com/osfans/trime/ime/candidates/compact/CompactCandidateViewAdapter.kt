@@ -33,6 +33,12 @@ open class CompactCandidateViewAdapter(
     var highlightedIdx: Int = -1
         private set
 
+    /** Display position -> engine original index (common-char filter mapping). */
+    var originalIndices: List<Int> = emptyList()
+        private set
+
+    fun originalIndex(position: Int): Int = originalIndices.getOrElse(position) { position }
+
     var layoutMinWidth: Int = 0
         private set
 
@@ -48,10 +54,12 @@ open class CompactCandidateViewAdapter(
         data: Array<CandidateProto>,
         total: Int,
         highlightedIndex: Int,
+        originalIndices: List<Int> = data.indices.toList(),
     ) {
         super.submitList(data.toList(), null)
         this.total = total
         this.highlightedIdx = highlightedIndex
+        this.originalIndices = originalIndices
     }
 
     override fun onCreateViewHolder(
@@ -73,7 +81,9 @@ open class CompactCandidateViewAdapter(
         item: CandidateProto?,
     ) {
         item ?: return
-        val isHighlighted = position == highlightedIdx
+        val isHighlighted = originalIndex(position) == highlightedIdx
+        holder.ui.root.visibility = android.view.View.VISIBLE
+        holder.ui.root.isClickable = true
         holder.ui.update(item, isHighlighted)
         holder.text = item.text
         holder.comment = item.comment

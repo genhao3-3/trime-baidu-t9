@@ -285,4 +285,13 @@
     <string name="candidates_backspace">Backspace</string>
     <string name="candidates_page_up">Previous page of candidates</string>
     <string name="candidates_page_down">Next page of candidates</string>
+    <string name="common_chars_only">Common characters only</string>
+    <string name="common_chars_only_summary">Hide candidates containing rare characters</string>
+    <string name="decor_overlay">Keyboard decor overlay</string>
+    <string name="decor_character">Decor character</string>
+    <string name="decor_opacity">Decor opacity</string>
+    <string name="emoji_tab_1">Emoji tab position 1</string>
+    <string name="emoji_tab_2">Emoji tab position 2</string>
+    <string name="emoji_tab_3">Emoji tab position 3</string>
+    <string name="emoji_tab_4">Emoji tab position 4</string>
 </resources>
