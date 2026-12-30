@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.annotation.UiThread
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import splitties.dimensions.dp
@@ -102,6 +103,7 @@ class RecentMixedView(
                     loadThumb(image, item.file)
                     image.setOnClickListener { onStickerClick(item.file) }
                 }
+
                 is Item.Text -> {
                     val tv = holder.itemView as TextView
                     tv.text = item.text
@@ -110,32 +112,47 @@ class RecentMixedView(
             }
         }
 
+        @UiThread
         private fun loadThumb(image: ImageView, file: File) {
-            try {
-                if (file.extension.lowercase() == "gif" && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    val drawable = ImageDecoder.decodeDrawable(ImageDecoder.createSource(file)) { decoder, _, _ ->
-                        decoder.setTargetSize(dp(140), dp(140))
+            image.tag = file.absolutePath
+            val target = dp(140)
+            Thread {
+                try {
+                    if (file.extension.lowercase() == "gif" && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        val drawable = ImageDecoder.decodeDrawable(ImageDecoder.createSource(file)) { decoder, _, _ ->
+                            decoder.setTargetSize(target, target)
+                        }
+                        image.post {
+                            if (image.tag == file.absolutePath) {
+                                image.setImageDrawable(drawable)
+                                (drawable as? AnimatedImageDrawable)?.start()
+                            }
+                        }
+                        return@Thread
                     }
-                    image.setImageDrawable(drawable)
-                    (drawable as? AnimatedImageDrawable)?.start()
-                    return
+                    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    BitmapFactory.decodeFile(file.absolutePath, bounds)
+                    var sample = 1
+                    while (bounds.outWidth / (sample * 2) >= target &&
+                        bounds.outHeight / (sample * 2) >= target
+                    ) {
+                        sample *= 2
+                    }
+                    val bmp = BitmapFactory.decodeFile(
+                        file.absolutePath,
+                        BitmapFactory.Options().apply { inSampleSize = sample },
+                    )
+                    image.post {
+                        if (image.tag == file.absolutePath) {
+                            if (bmp != null) image.setImageBitmap(bmp) else image.setImageDrawable(null)
+                        }
+                    }
+                } catch (e: Exception) {
+                    image.post {
+                        if (image.tag == file.absolutePath) image.setImageDrawable(null)
+                    }
                 }
-                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                BitmapFactory.decodeFile(file.absolutePath, bounds)
-                var sample = 1
-                while (bounds.outWidth / (sample * 2) >= dp(140) &&
-                    bounds.outHeight / (sample * 2) >= dp(140)
-                ) {
-                    sample *= 2
-                }
-                val bmp = BitmapFactory.decodeFile(
-                    file.absolutePath,
-                    BitmapFactory.Options().apply { inSampleSize = sample },
-                )
-                if (bmp != null) image.setImageBitmap(bmp) else image.setImageDrawable(null)
-            } catch (e: Exception) {
-                image.setImageDrawable(null)
-            }
+            }.start()
         }
     }
 }

@@ -5,8 +5,8 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.graphics.Color
-import android.graphics.drawable.AnimatedImageDrawable
 import android.graphics.ImageDecoder
+import android.graphics.drawable.AnimatedImageDrawable
 import android.os.Build
 import android.view.Gravity
 import android.view.View
@@ -16,6 +16,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.annotation.UiThread
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import splitties.dimensions.dp
@@ -30,7 +31,7 @@ import java.io.File
 class StickerPageView(
     context: Context,
     private val onStickerClick: (File) -> Unit,
-    private val onAddClick: () -> Unit
+    private val onAddClick: () -> Unit,
 ) : FrameLayout(context) {
 
     private val recycler = RecyclerView(context)
@@ -72,14 +73,20 @@ class StickerPageView(
         recycler.setPadding(dp(8), dp(8), dp(8), dp(8))
         recycler.clipToPadding = false
         addView(recycler, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
-        addView(emptyHint, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
-            gravity = Gravity.CENTER
-        })
-        addView(manageBtn, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
-            gravity = Gravity.TOP or Gravity.END
-            topMargin = dp(4)
-            rightMargin = dp(8)
-        })
+        addView(
+            emptyHint,
+            LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
+                gravity = Gravity.CENTER
+            },
+        )
+        addView(
+            manageBtn,
+            LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
+                gravity = Gravity.TOP or Gravity.END
+                topMargin = dp(4)
+                rightMargin = dp(8)
+            },
+        )
         val cancelBtn = TextView(context).apply {
             text = "取消"
             textSize = 15f
@@ -95,14 +102,20 @@ class StickerPageView(
             setOnClickListener { deleteSelected() }
         }
         bottomBar.addView(cancelBtn)
-        bottomBar.addView(selectedLabel, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
-            gravity = Gravity.CENTER
-        })
+        bottomBar.addView(
+            selectedLabel,
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                gravity = Gravity.CENTER
+            },
+        )
         selectedLabel.gravity = Gravity.CENTER
         bottomBar.addView(deleteBtn)
-        addView(bottomBar, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
-            gravity = Gravity.BOTTOM
-        })
+        addView(
+            bottomBar,
+            LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
+                gravity = Gravity.BOTTOM
+            },
+        )
         refresh()
     }
 
@@ -164,18 +177,22 @@ class StickerPageView(
                     gravity = Gravity.CENTER
                     layoutParams = RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, cellSize)
                 }
-                cell.addView(TextView(context).apply {
-                    text = "+"
-                    textSize = 30f
-                    gravity = Gravity.CENTER
-                    setTextColor(0xFF333333.toInt())
-                })
-                cell.addView(TextView(context).apply {
-                    text = "添加"
-                    textSize = 12f
-                    gravity = Gravity.CENTER
-                    setTextColor(0xFF333333.toInt())
-                })
+                cell.addView(
+                    TextView(context).apply {
+                        text = "+"
+                        textSize = 30f
+                        gravity = Gravity.CENTER
+                        setTextColor(0xFF333333.toInt())
+                    },
+                )
+                cell.addView(
+                    TextView(context).apply {
+                        text = "添加"
+                        textSize = 12f
+                        gravity = Gravity.CENTER
+                        setTextColor(0xFF333333.toInt())
+                    },
+                )
                 object : RecyclerView.ViewHolder(cell) {}
             } else {
                 val frame = FrameLayout(context).apply {
@@ -185,8 +202,7 @@ class StickerPageView(
                     scaleType = ImageView.ScaleType.CENTER_CROP
                     setPadding(dp(4), dp(4), dp(4), dp(4))
                 }
-                frame.addView(image, FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+                frame.addView(image, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
                 val check = TextView(context).apply {
                     text = "✓"
                     textSize = 16f
@@ -195,11 +211,14 @@ class StickerPageView(
                     setBackgroundColor(0xFF2FA8A0.toInt())
                     visibility = GONE
                 }
-                frame.addView(check, FrameLayout.LayoutParams(dp(24), dp(24)).apply {
-                    gravity = Gravity.TOP or Gravity.END
-                    topMargin = dp(2)
-                    rightMargin = dp(2)
-                })
+                frame.addView(
+                    check,
+                    FrameLayout.LayoutParams(dp(24), dp(24)).apply {
+                        gravity = Gravity.TOP or Gravity.END
+                        topMargin = dp(2)
+                        rightMargin = dp(2)
+                    },
+                )
                 object : RecyclerView.ViewHolder(frame) {}
             }
         }
@@ -239,29 +258,48 @@ class StickerPageView(
             }
         }
 
+        @UiThread
         private fun loadThumb(image: ImageView, file: File) {
-            try {
-                if (file.extension.lowercase() == "gif" && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    val drawable = ImageDecoder.decodeDrawable(ImageDecoder.createSource(file)) { decoder, _, _ ->
-                        decoder.setTargetSize(dp(160), dp(160))
+            image.tag = file.absolutePath
+            val target = dp(160)
+            Thread {
+                try {
+                    if (file.extension.lowercase() == "gif" && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        val drawable = ImageDecoder.decodeDrawable(ImageDecoder.createSource(file)) { decoder, _, _ ->
+                            decoder.setTargetSize(target, target)
+                        }
+                        image.post {
+                            if (image.tag == file.absolutePath) {
+                                image.setImageDrawable(drawable)
+                                (drawable as? AnimatedImageDrawable)?.start()
+                            }
+                        }
+                        return@Thread
                     }
-                    image.setImageDrawable(drawable)
-                    (drawable as? AnimatedImageDrawable)?.start()
-                    return
+                    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    BitmapFactory.decodeFile(file.absolutePath, bounds)
+                    var sample = 1
+                    while (bounds.outWidth / (sample * 2) >= target &&
+                        bounds.outHeight / (sample * 2) >= target
+                    ) {
+                        sample *= 2
+                    }
+                    val bmp = BitmapFactory.decodeFile(
+                        file.absolutePath,
+                        BitmapFactory.Options().apply { inSampleSize = sample },
+                    )
+                    image.post {
+                        if (image.tag == file.absolutePath) {
+                            if (bmp != null) image.setImageBitmap(bmp) else image.setImageDrawable(null)
+                            image.setBackgroundColor(Color.TRANSPARENT)
+                        }
+                    }
+                } catch (e: Exception) {
+                    image.post {
+                        if (image.tag == file.absolutePath) image.setImageDrawable(null)
+                    }
                 }
-                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                BitmapFactory.decodeFile(file.absolutePath, bounds)
-                var sample = 1
-                while (bounds.outWidth / (sample * 2) >= dp(160) && bounds.outHeight / (sample * 2) >= dp(160)) {
-                    sample *= 2
-                }
-                val opts = BitmapFactory.Options().apply { inSampleSize = sample }
-                val bmp = BitmapFactory.decodeFile(file.absolutePath, opts)
-                if (bmp != null) image.setImageBitmap(bmp) else image.setImageDrawable(null)
-                image.setBackgroundColor(Color.TRANSPARENT)
-            } catch (e: Exception) {
-                image.setImageDrawable(null)
-            }
+            }.start()
         }
     }
 

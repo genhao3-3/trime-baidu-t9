@@ -35,10 +35,10 @@ import com.osfans.trime.ime.candidates.compact.CompactCandidateDelegate
 import com.osfans.trime.ime.candidates.popup.PopupCandidatesMode
 import com.osfans.trime.ime.composition.PreeditDelegate
 import com.osfans.trime.ime.fork.DecorOverlayView
-import com.osfans.trime.ime.keyboard.KeyView
 import com.osfans.trime.ime.keyboard.CommonKeyboardActionListener
 import com.osfans.trime.ime.keyboard.FloatingKeyboardDelegate
 import com.osfans.trime.ime.keyboard.FloatingKeyboardGeometry
+import com.osfans.trime.ime.keyboard.KeyView
 import com.osfans.trime.ime.keyboard.KeyboardPage
 import com.osfans.trime.ime.keyboard.KeyboardPrefs.isLandscapeMode
 import com.osfans.trime.ime.page.InputHost
@@ -231,7 +231,8 @@ class InputView(
         if (decorOverlay.visibility == View.VISIBLE) {
             when (ev.actionMasked) {
                 MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE,
-                MotionEvent.ACTION_POINTER_DOWN -> {
+                MotionEvent.ACTION_POINTER_DOWN,
+                -> {
                     val center = findKeyCenter(ev.x, ev.y)
                     if (center != null) {
                         decorOverlay.pawTo(center.first, center.second)
@@ -239,6 +240,7 @@ class InputView(
                         decorOverlay.pawTo(ev.x - decorOverlay.left, ev.y - decorOverlay.top)
                     }
                 }
+
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> decorOverlay.pawRelease()
             }
         }

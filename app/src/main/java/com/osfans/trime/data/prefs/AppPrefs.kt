@@ -361,7 +361,6 @@ class AppPrefs(
             },
         )
 
-
         // ---- 语燕 fork 逻辑对齐（常用字/装饰层/表情页签顺序）----
         val commonCharsOnly = switch(
             R.string.common_chars_only,

@@ -4,11 +4,11 @@ package com.osfans.trime.ime.fork
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
+import android.util.Log
 import android.webkit.MimeTypeMap
 import androidx.core.content.FileProvider
 import java.io.File
 import java.io.FileOutputStream
-import android.util.Log
 
 /**
  * 自定义表情包存储：图片/GIF 存在 app 私有目录 filesDir/stickers/。
@@ -36,25 +36,27 @@ object StickerStore {
         else -> "image/*"
     }
 
-    fun uriFor(context: Context, file: File): Uri =
-        FileProvider.getUriForFile(context, context.packageName + ".fileprovider", file)
+    fun uriFor(context: Context, file: File): Uri = FileProvider.getUriForFile(context, context.packageName + ".fileprovider", file)
 
     /** 最近发送的自定义表情：文件名列表存 prefs，新发的排最前，上限 30。 */
     fun recordRecent(context: Context, file: File) {
         try {
             val prefs = context.getSharedPreferences("sticker_recent", Context.MODE_PRIVATE)
             val names = (prefs.getString("names", "") ?: "").split("|").filter { it.isNotBlank() }.toMutableList()
-            names.remove(file.name); names.add(0, file.name)
+            names.remove(file.name)
+            names.add(0, file.name)
             prefs.edit().putString("names", names.take(30).joinToString("|")).apply()
-        } catch (e: Exception) { Log.e("StickerStore", "recordRecent failed", e) }
+        } catch (e: Exception) {
+            Log.e("StickerStore", "recordRecent failed", e)
+        }
     }
 
-    fun recentFiles(context: Context): List<File> {
-        return try {
-            val prefs = context.getSharedPreferences("sticker_recent", Context.MODE_PRIVATE)
-            (prefs.getString("names", "") ?: "").split("|").filter { it.isNotBlank() }
-                .map { File(dir(context), it) }.filter { it.isFile }
-        } catch (e: Exception) { emptyList() }
+    fun recentFiles(context: Context): List<File> = try {
+        val prefs = context.getSharedPreferences("sticker_recent", Context.MODE_PRIVATE)
+        (prefs.getString("names", "") ?: "").split("|").filter { it.isNotBlank() }
+            .map { File(dir(context), it) }.filter { it.isFile }
+    } catch (e: Exception) {
+        emptyList()
     }
 
     fun delete(file: File): Boolean = try {
@@ -74,7 +76,10 @@ object StickerStore {
         for (uri in uris) {
             try {
                 val mime = context.contentResolver.getType(uri)
-                if (mime != null && !mime.startsWith("image/")) { failed++; continue }
+                if (mime != null && !mime.startsWith("image/")) {
+                    failed++
+                    continue
+                }
                 val displayName = queryDisplayName(context, uri)
                 var ext = displayName?.substringAfterLast('.', "")?.lowercase().orEmpty()
                 if (ext !in SUPPORTED_EXTENSIONS) {
@@ -92,7 +97,10 @@ object StickerStore {
                     suffix++
                 }
                 val input = context.contentResolver.openInputStream(uri)
-                if (input == null) { failed++; continue }
+                if (input == null) {
+                    failed++
+                    continue
+                }
                 input.use { ins ->
                     FileOutputStream(dest).use { out -> ins.copyTo(out) }
                 }
@@ -110,7 +118,10 @@ object StickerStore {
                     }
                     count++
                     Log.i("StickerStore", "imported " + dest.name)
-                } else { dest.delete(); failed++ }
+                } else {
+                    dest.delete()
+                    failed++
+                }
             } catch (e: Exception) {
                 failed++
                 Log.e("StickerStore", "import failed uri=" + uri, e)
@@ -130,15 +141,15 @@ object StickerStore {
             n >= 12 && head[8] == 0x57.toByte() && head[9] == 0x45.toByte() -> "webp"
             else -> null
         }
-    } catch (e: Exception) { null }
+    } catch (e: Exception) {
+        null
+    }
 
-    private fun queryDisplayName(context: Context, uri: Uri): String? {
-        return try {
-            context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
-                if (cursor.moveToFirst()) cursor.getString(0) else null
-            }
-        } catch (e: Exception) {
-            null
+    private fun queryDisplayName(context: Context, uri: Uri): String? = try {
+        context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+            if (cursor.moveToFirst()) cursor.getString(0) else null
         }
+    } catch (e: Exception) {
+        null
     }
 }

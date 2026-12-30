@@ -7,6 +7,7 @@ package com.osfans.trime.ime.core
 
 import android.annotation.SuppressLint
 import android.app.Dialog
+import android.content.ClipDescription
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
@@ -25,17 +26,14 @@ import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import android.view.inputmethod.CursorAnchorInfo
-import android.content.ClipDescription
 import android.view.inputmethod.EditorInfo
-import android.view.inputmethod.InputConnection
-import android.view.inputmethod.InputContentInfo
-import android.widget.Toast
-import com.osfans.trime.ime.fork.StickerStore
-import java.io.File
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InlineSuggestionsRequest
 import android.view.inputmethod.InlineSuggestionsResponse
+import android.view.inputmethod.InputConnection
+import android.view.inputmethod.InputContentInfo
 import android.widget.FrameLayout
+import android.widget.Toast
 import androidx.annotation.Keep
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
@@ -57,6 +55,7 @@ import com.osfans.trime.data.theme.ThemeManager
 import com.osfans.trime.data.theme.ThemeScope
 import com.osfans.trime.ime.composition.CandidatesView
 import com.osfans.trime.ime.feedback.InputFeedbackManager
+import com.osfans.trime.ime.fork.StickerStore
 import com.osfans.trime.receiver.RimeIntentReceiver
 import com.osfans.trime.util.PackageNameCache
 import com.osfans.trime.util.any
@@ -75,6 +74,7 @@ import kotlinx.coroutines.withContext
 import splitties.systemservices.clipboardManager
 import splitties.systemservices.inputMethodManager
 import timber.log.Timber
+import java.io.File
 
 /** [輸入法][InputMethodService]主程序  */
 
@@ -810,7 +810,6 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
         composingText = ""
         InputFeedbackManager.textCommitSpeak(text)
     }
-
 
     /**
      * Sends a custom sticker image/GIF via commitContent (yuyan logic).

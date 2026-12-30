@@ -116,8 +116,8 @@ class LiquidPage(di: DI) :
     fun indexOfOption(arg: String): Int {
         if (displayTabs.isEmpty()) displayTabs = buildDisplayTabs()
         return displayTabs.indexOfFirst { tab ->
-        tab.id == arg || tab.label == arg ||
-            runCatching { LiquidKeyboard.DataType.valueOf(arg.uppercase()) }.getOrNull() == tab.type
+            tab.id == arg || tab.label == arg ||
+                runCatching { LiquidKeyboard.DataType.valueOf(arg.uppercase()) }.getOrNull() == tab.type
         }
     }
 
@@ -161,54 +161,53 @@ class LiquidPage(di: DI) :
     override val retention: PageRetention
         get() = PageRetention.Retained
 
-    override fun contentView(): View =
-        LiquidLayout(context, scope, commonKeyboardActionListener, service, popup, enterKeyDisplay).apply {
-            liquidLayout = this
-            // Synthetic pages live beside the symbol list inside the same root.
-            val stickers = StickerPageView(
-                context,
-                onStickerClick = { file -> onStickerClick(file) },
-                onAddClick = {
-                    try {
-                        service.startActivity(
-                            Intent(service, StickerPickerActivity::class.java)
-                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                        )
-                    } catch (e: Exception) {
-                        // Picker unavailable; stay on the page.
-                    }
-                },
-            ).apply { visibility = View.GONE }
-            stickerPageView = stickers
-            root.addView(
-                stickers,
-                FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT,
-                    FrameLayout.LayoutParams.MATCH_PARENT,
-                ),
-            )
-            val recent = RecentMixedView(
-                context,
-                onStickerClick = { file -> onStickerClick(file) },
-                onTextClick = { text -> service.commitText(text) },
-            ).apply { visibility = View.GONE }
-            recentMixedView = recent
-            root.addView(
-                recent,
-                FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT,
-                    FrameLayout.LayoutParams.MATCH_PARENT,
-                ),
-            )
-            refreshTabs()
-            tabsUi.setOnTabClickListener { i ->
-                setDataByIndex(i)
-            }
-            recyclerView.apply {
-                layoutManager = mainLayoutManager
-                this.adapter = this@LiquidPage.adapter
-            }
+    override fun contentView(): View = LiquidLayout(context, scope, commonKeyboardActionListener, service, popup, enterKeyDisplay).apply {
+        liquidLayout = this
+        // Synthetic pages live beside the symbol list inside the same root.
+        val stickers = StickerPageView(
+            context,
+            onStickerClick = { file -> onStickerClick(file) },
+            onAddClick = {
+                try {
+                    service.startActivity(
+                        Intent(service, StickerPickerActivity::class.java)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                } catch (e: Exception) {
+                    // Picker unavailable; stay on the page.
+                }
+            },
+        ).apply { visibility = View.GONE }
+        stickerPageView = stickers
+        root.addView(
+            stickers,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+            ),
+        )
+        val recent = RecentMixedView(
+            context,
+            onStickerClick = { file -> onStickerClick(file) },
+            onTextClick = { text -> service.commitText(text) },
+        ).apply { visibility = View.GONE }
+        recentMixedView = recent
+        root.addView(
+            recent,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+            ),
+        )
+        refreshTabs()
+        tabsUi.setOnTabClickListener { i ->
+            setDataByIndex(i)
         }
+        recyclerView.apply {
+            layoutManager = mainLayoutManager
+            this.adapter = this@LiquidPage.adapter
+        }
+    }
 
     override fun barSpec(): InputBarSpec = InputBarSpec(
         showTitle = false,

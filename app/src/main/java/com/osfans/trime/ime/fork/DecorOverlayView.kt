@@ -39,7 +39,7 @@ class DecorOverlayView(context: Context) : View(context) {
         "hamster" to DecorChar("decor_hamster", Color.rgb(250, 205, 140)),
         "penguin" to DecorChar("decor_penguin", Color.rgb(72, 84, 100)),
         "panda" to DecorChar("decor_panda", Color.rgb(255, 255, 255)),
-        "fox" to DecorChar("decor_fox", Color.rgb(245, 145, 65))
+        "fox" to DecorChar("decor_fox", Color.rgb(245, 145, 65)),
     )
     private val bitmapCache = mutableMapOf<String, Bitmap?>()
     private var headBitmap: Bitmap? = loadBitmap("usagi")
@@ -195,9 +195,11 @@ class DecorOverlayView(context: Context) : View(context) {
             val eased = 1f - (1f - t) * (1f - t)
             pawCurrent.set(
                 animFrom.x + (animTo.x - animFrom.x) * eased,
-                animFrom.y + (animTo.y - animFrom.y) * eased
+                animFrom.y + (animTo.y - animFrom.y) * eased,
             )
-            if (t < 1f) postInvalidateOnAnimation() else {
+            if (t < 1f) {
+                postInvalidateOnAnimation()
+            } else {
                 // 精确落到键心，不留动画残差
                 pawCurrent.set(animTo.x, animTo.y)
                 pawTarget = null
